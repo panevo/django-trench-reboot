@@ -26,6 +26,6 @@ class ApplicationMessageDispatcher(AbstractMessageDispatcher):
 
     def _create_qr_link(self, user: User) -> str:
         return self._get_otp().provisioning_uri(
-            getattr(user, User.USERNAME_FIELD),
-            trench_settings.APPLICATION_ISSUER_NAME,
+            name=getattr(user, User.USERNAME_FIELD),
+            issuer_name=trench_settings.APPLICATION_ISSUER_NAME,
         )

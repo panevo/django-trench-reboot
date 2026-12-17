@@ -11,6 +11,9 @@ from trench.settings import YUBICLOUD_CLIENT_ID
 
 
 class YubiKeyMessageDispatcher(AbstractMessageDispatcher):
+    # YubiCloud checks the codes, so VALIDITY_PERIOD plays no part
+    USES_TOTP = False
+
     def dispatch_message(self) -> DispatchResponse:
         return SuccessfulDispatchResponse(details=_("Generate code using YubiKey"))
 

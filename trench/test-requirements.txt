@@ -4,7 +4,7 @@ djangorestframework
 django-environ
 django-cors-headers
 djangorestframework-simplejwt
-pyotp==2.10.0
+pyotp==2.12.5
 twilio
 yubico-client
 smsapi-client

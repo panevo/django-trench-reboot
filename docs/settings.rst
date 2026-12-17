@@ -24,7 +24,7 @@ Defaults and customization
         "MFA_METHODS": {
             "email": {
                 "VERBOSE_NAME": _("email"),
-                "VALIDITY_PERIOD": 60 * 10,
+                "VALIDITY_PERIOD": 60 * 2,
                 "HANDLER": "trench.backends.basic_mail.SendMailMessageDispatcher",
                 "SOURCE_FIELD": "email",
                 "EMAIL_SUBJECT": _("Your verification code"),
@@ -77,6 +77,8 @@ Properties
       - ``32``
     * - ``DEFAULT_VALIDITY_PERIOD``
       - Period when OTP code validates positively (in seconds). Becomes a default if no validity period has been declared on a specific authentication method.
+
+        *Note: at most 120 seconds with pyotp 2.12.0 and newer. ``manage.py check`` reports a method over the limit.*
       - ``int``
       - ``30``
     * - ``CONFIRM_DISABLE_WITH_CODE``
@@ -136,6 +138,8 @@ Method item properties
       - ``str``
     * - ``VALIDITY_PERIOD``
       - OTP code validity (in seconds).
+
+        *Note: at most 120 seconds with pyotp 2.12.0 and newer. ``manage.py check`` reports a method over the limit.*
       - ``int``
     * - ``HANDLER``
       - String path pointing to the location of your backend class definition.

@@ -11,7 +11,17 @@ from trench.responses import DispatchResponse
 from trench.settings import SOURCE_FIELD, VALIDITY_PERIOD, trench_settings
 
 
+def get_validity_period(config: Dict[str, Any]) -> int:
+    """Return how long, in seconds, a method's codes stay valid."""
+    return config.get(VALIDITY_PERIOD, trench_settings.DEFAULT_VALIDITY_PERIOD)
+
+
 class AbstractMessageDispatcher(ABC):
+    # Whether the codes are time-based one-time passwords whose interval is
+    # the method's VALIDITY_PERIOD. A backend that makes its codes another way
+    # sets this to False, so the system check skips its VALIDITY_PERIOD.
+    USES_TOTP = True
+
     def __init__(self, mfa_method: MFAMethod, config: Dict[str, Any]) -> None:
         self._mfa_method = mfa_method
         self._config = config
@@ -81,6 +91,4 @@ class AbstractMessageDispatcher(ABC):
         )
 
     def _get_valid_window(self) -> int:
-        return self._config.get(
-            VALIDITY_PERIOD, trench_settings.DEFAULT_VALIDITY_PERIOD
-        )
+        return get_validity_period(self._config)

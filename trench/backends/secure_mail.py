@@ -46,6 +46,8 @@ class SecureMailMessageDispatcher(AbstractMessageDispatcher):
     - Never logs codes in plaintext
     """
 
+    # TOKEN_VALIDITY sets how long the codes last, not VALIDITY_PERIOD
+    USES_TOTP = False
     _KEY_MESSAGE = "message"
     _SUCCESS_DETAILS = _("Email message with MFA code has been sent.")
     _TOKEN_LENGTH = 6  # 6 digits = 1,000,000 possible codes

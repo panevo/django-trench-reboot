@@ -2,10 +2,13 @@
 Changelog
 =========
 
-0.4.1 (unreleased)
+0.5.0 (unreleased)
 ==================
 
-* Require ``pyotp`` 2.10.0 exactly. Newer releases make the arguments of ``provisioning_uri`` keyword-only, which breaks setting up an authenticator app, and 2.12.0 also rejects the secrets and intervals the test suite uses
+* Support ``pyotp`` 2.10.0 up to, but not including, 3.0. The authenticator app backend now passes the name and issuer to ``provisioning_uri`` by keyword, which ``pyotp`` 2.11.2 and newer require
+* With ``pyotp`` 2.12.0 and newer, a ``VALIDITY_PERIOD`` above 120 seconds raises ``ValueError`` for the methods whose codes are time-based one-time passwords (authenticator app, SMS and the basic email backend). ``secure_email`` and ``yubi`` are not affected: their codes don't use ``pyotp``, and ``TOKEN_VALIDITY`` sets how long ``secure_email`` codes last
+* New system check ``trench.E001`` reports a method whose ``VALIDITY_PERIOD`` the installed ``pyotp`` refuses, when Django runs its checks (``manage.py check``, ``migrate``, ``runserver``), instead of when a user asks for a code or logs in
+* ``pyotp`` 2.11.2 and newer refuse secrets shorter than 80 bits, and 2.12.0 to 2.12.2 refuse secrets shorter than 112 bits. django-trench 0.2.x generated 80-bit secrets by default (``SECRET_KEY_LENGTH`` was 16), so a project with secrets that old should avoid those three releases. ``pyotp`` 2.12.3 and newer accept such secrets but warn about them
 
 0.4.0 (2026-10-14)
 ==================
