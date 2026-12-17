@@ -25,8 +25,8 @@ The same code is generated for multiple requests within a time window.
         'MFA_METHODS': {
             'email': {
                 'VERBOSE_NAME': 'email',
-                'VALIDITY_PERIOD': 60 * 10,
-                'HANDLER': 'trench.backends.basic_mail.SendMailBackend',
+                'VALIDITY_PERIOD': 60 * 2,
+                'HANDLER': 'trench.backends.basic_mail.SendMailMessageDispatcher',
                 'SOURCE_FIELD': 'email',
                 'EMAIL_SUBJECT': 'Your verification code',
                 'EMAIL_PLAIN_TEMPLATE': 'trench/backends/email/code.txt',

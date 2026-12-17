@@ -67,7 +67,7 @@ Update your ``TRENCH_AUTH`` configuration in ``settings.py``:
         'MFA_METHODS': {
             'email': {
                 'VERBOSE_NAME': 'email',
-                'VALIDITY_PERIOD': 600,
+                'VALIDITY_PERIOD': 120,
                 'HANDLER': 'trench.backends.basic_mail.SendMailMessageDispatcher',
                 'SOURCE_FIELD': 'email',
                 'EMAIL_SUBJECT': 'Your verification code',
@@ -148,7 +148,7 @@ You can run both backends simultaneously during migration:
         'MFA_METHODS': {
             'email': {  # Old backend (legacy)
                 'VERBOSE_NAME': 'email',
-                'VALIDITY_PERIOD': 600,
+                'VALIDITY_PERIOD': 120,
                 'HANDLER': 'trench.backends.basic_mail.SendMailMessageDispatcher',
                 'SOURCE_FIELD': 'email',
                 'EMAIL_SUBJECT': 'Your verification code',
