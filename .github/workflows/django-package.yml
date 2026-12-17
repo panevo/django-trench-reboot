@@ -35,6 +35,8 @@ jobs:
           - { python-version: "3.14", django-version: "6.0" }
           - { python-version: "3.12", django-version: "6.1" }
           - { python-version: "3.14", django-version: "6.1" }
+          # The oldest pyotp the package supports, as the test requirements pin the newest
+          - { python-version: "3.10", django-version: "4.2", pyotp-version: "2.10.0" }
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -47,11 +49,15 @@ jobs:
       - name: Install dependencies
         env:
           DJANGO_VERSION: ${{ matrix.django-version }}
+          PYOTP_VERSION: ${{ matrix.pyotp-version }}
         run: |
           python -m pip install --upgrade pip
           # Install everything in one step, so that the test requirements can't
           # upgrade Django to a different version than the one being tested
           python -m pip install mypy flake8 pytest-xdist "Django~=${DJANGO_VERSION}.0" -r trench/test-requirements.txt
+          if [ -n "$PYOTP_VERSION" ]; then
+            python -m pip install "pyotp==${PYOTP_VERSION}"
+          fi
           ln -s $(pwd)/trench/ $(pwd)/testproject/trench
       - name: Check Django version
         env:
