@@ -78,7 +78,7 @@ Properties
     * - ``DEFAULT_VALIDITY_PERIOD``
       - Period when OTP code validates positively (in seconds). Becomes a default if no validity period has been declared on a specific authentication method.
 
-        *Note: at most 120 seconds with pyotp 2.12.0 and newer.*
+        *Note: at most 120 seconds with pyotp 2.12.0 and newer. ``manage.py check`` reports a method over the limit.*
       - ``int``
       - ``30``
     * - ``CONFIRM_DISABLE_WITH_CODE``
@@ -139,7 +139,7 @@ Method item properties
     * - ``VALIDITY_PERIOD``
       - OTP code validity (in seconds).
 
-        *Note: at most 120 seconds with pyotp 2.12.0 and newer.*
+        *Note: at most 120 seconds with pyotp 2.12.0 and newer. ``manage.py check`` reports a method over the limit.*
       - ``int``
     * - ``HANDLER``
       - String path pointing to the location of your backend class definition.
